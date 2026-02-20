@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Order Placed!</title>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bg: #111827;
+            --card: #1F2937;
+            --accent: #3B82F6;
+            --accent-hover: #2563EB;
+            --text: #F9FAFB;
+            --text-muted: #9CA3AF;
+            --success: #22C55E;
+            --border: rgba(255,255,255,0.07);
+            --box-color: #C8A96E;
+            --box-shadow-color: #A07840;
+        }
+
+        body {
+            background: var(--bg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'DM Sans', sans-serif;
+            color: var(--text);
+        }
+
+        /* ── SCENE ── */
+        .scene {
+            position: relative;
+            width: 220px;
+            height: 220px;
+            margin-bottom: 2.5rem;
+        }
+
+        /* ── BOX BODY ── */
+        .box-body {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 160px;
+            height: 110px;
+            background: var(--box-color);
+            border-radius: 6px 6px 8px 8px;
+            box-shadow: inset -10px 0 0 rgba(0,0,0,0.15);
+            animation: boxBounce 0.4s ease 3.2s both;
+        }
+
+        /* tape strip */
+        .box-body::after {
+            content: '';
+            position: absolute;
+            top: 0; bottom: 0;
+            left: 50%; transform: translateX(-50%);
+            width: 22px;
+            background: rgba(180, 130, 40, 0.6);
+        }
+
+        @keyframes boxBounce {
+            0%   { transform: translateX(-50%) translateY(0); }
+            40%  { transform: translateX(-50%) translateY(-10px); }
+            70%  { transform: translateX(-50%) translateY(-4px); }
+            100% { transform: translateX(-50%) translateY(0); }
+        }
+
+        /* ── BOX LID ── */
+        .lid {
+            position: absolute;
+            bottom: 110px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 170px;
+            height: 18px;
+            background: #D4B87A;
+            border-radius: 4px;
+            transform-origin: bottom center;
+            animation: lidOpen 0.5s ease 0.2s both reverse,
+                       lidClose 0.6s ease 2.4s both;
+            z-index: 10;
+        }
+
+        /* lid flap left */
+        .lid::before {
+            content: '';
+            position: absolute;
+            top: -38px; left: 0;
+            width: 78px; height: 40px;
+            background: #C8A96E;
+            border-radius: 4px 0 0 0;
+            transform-origin: bottom left;
+            animation: flapLeftOpen 0.5s ease 0.2s both reverse,
+                       flapLeftClose 0.6s ease 2.4s both;
+        }
+
+        /* lid flap right */
+        .lid::after {
+            content: '';
+            position: absolute;
+            top: -38px; right: 0;
+            width: 78px; height: 40px;
+            background: #C8A96E;
+            border-radius: 0 4px 0 0;
+            transform-origin: bottom right;
+            animation: flapRightOpen 0.5s ease 0.2s both reverse,
+                       flapRightClose 0.6s ease 2.4s both;
+        }
+
+        @keyframes lidOpen {
+            from { transform: translateX(-50%) rotateX(0deg); }
+            to   { transform: translateX(-50%) rotateX(-110deg); }
+        }
+        @keyframes lidClose {
+            from { transform: translateX(-50%) rotateX(-110deg); }
+            to   { transform: translateX(-50%) rotateX(0deg); }
+        }
+        @keyframes flapLeftOpen {
+            from { transform: rotateY(0deg); }
+            to   { transform: rotateY(-85deg); }
+        }
+        @keyframes flapLeftClose {
+            from { transform: rotateY(-85deg); }
+            to   { transform: rotateY(0deg); }
+        }
+        @keyframes flapRightOpen {
+            from { transform: rotateY(0deg); }
+            to   { transform: rotateY(85deg); }
+        }
+        @keyframes flapRightClose {
+            from { transform: rotateY(85deg); }
+            to   { transform: rotateY(0deg); }
+        }
+
+        /* ── PRODUCT DROPPING IN ── */
+        .product {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: 115px;
+            width: 64px;
+            height: 50px;
+            background: var(--accent);
+            border-radius: 6px;
+            box-shadow: 0 4px 16px rgba(59,130,246,0.4);
+            animation: productDrop 1s cubic-bezier(.36,.07,.19,.97) 0.8s both;
+            z-index: 5;
+        }
+
+        /* little shine on the product */
+        .product::after {
+            content: '';
+            position: absolute;
+            top: 6px; left: 8px;
+            width: 16px; height: 6px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 3px;
+        }
+
+        @keyframes productDrop {
+            0%   { bottom: 230px; opacity: 1; transform: translateX(-50%) scale(1); }
+            60%  { bottom: 118px; opacity: 1; transform: translateX(-50%) scale(1); }
+            75%  { bottom: 110px; transform: translateX(-50%) scale(1.05, 0.9); }
+            85%  { bottom: 118px; transform: translateX(-50%) scale(0.95, 1.05); }
+            100% { bottom: 115px; opacity: 0; transform: translateX(-50%) scale(0); }
+        }
+
+        /* ── SPARKLES ── */
+        .sparkles {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0;
+            animation: fadeSparkles 0.5s ease 3.4s both;
+        }
+        @keyframes fadeSparkles {
+            0%   { opacity: 0; transform: scale(0.7); }
+            60%  { opacity: 1; transform: scale(1.1); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: var(--success);
+        }
+        .sparkle:nth-child(1) { top: 20px; left: 50%; background: var(--success); }
+        .sparkle:nth-child(2) { top: 40px; left: 10px; background: var(--accent); width:6px; height:6px; }
+        .sparkle:nth-child(3) { top: 40px; right: 10px; background: #F59E0B; width:6px; height:6px; }
+        .sparkle:nth-child(4) { top: 80px; left: 0; background: var(--success); width:5px; height:5px; }
+        .sparkle:nth-child(5) { top: 80px; right: 0; background: var(--accent); width:5px; height:5px; }
+        .sparkle:nth-child(6) { top: 10px; left: 30%; background: #F59E0B; width:5px; height:5px; }
+        .sparkle:nth-child(7) { top: 10px; right: 25%; background: var(--success); width:4px; height:4px; }
+
+        /* ── SHADOW UNDER BOX ── */
+        .box-shadow {
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 140px; height: 12px;
+            background: rgba(0,0,0,0.35);
+            border-radius: 50%;
+            filter: blur(6px);
+        }
+
+        /* ── TEXT ── */
+        .message {
+            text-align: center;
+            opacity: 0;
+            animation: fadeUp 0.6s ease 3.5s both;
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .message h1 {
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 0.4rem;
+        }
+
+        .checkmark {
+            display: inline-block;
+            width: 36px; height: 36px;
+            background: var(--success);
+            border-radius: 50%;
+            line-height: 36px;
+            text-align: center;
+            font-size: 1.1rem;
+            margin-bottom: 0.75rem;
+            animation: popIn 0.4s cubic-bezier(.36,.07,.19,.97) 3.6s both;
+        }
+        @keyframes popIn {
+            0%   { transform: scale(0); }
+            70%  { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        .message p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* ── BACK BUTTON ── */
+        .btn-back {
+            display: inline-block;
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            padding: 0.65rem 1.75rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.2s, transform 0.15s;
+            opacity: 0;
+            animation: fadeUp 0.6s ease 3.9s both;
+        }
+        .btn-back:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        /* ── PARTICLES (floating dots bg) ── */
+        .particles {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.08;
+            animation: floatUp linear infinite;
+        }
+        @keyframes floatUp {
+            from { transform: translateY(100vh); opacity: 0.08; }
+            to   { transform: translateY(-100px); opacity: 0; }
+        }
+
+        .scene, .message, .btn-back { position: relative; z-index: 1; }
+    </style>
+</head>
+<body>
+
+    <!-- Ambient floating particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Box animation -->
+    <div class="scene">
+        <div class="sparkles">
+            <div class="sparkle"></div>
+            <div class="sparkle"></div>
+            <div class="sparkle"></div>
+            <div class="sparkle"></div>
+            <div class="sparkle"></div>
+            <div class="sparkle"></div>
+            <div class="sparkle"></div>
+        </div>
+        <div class="product"></div>
+        <div class="lid"></div>
+        <div class="box-body">
+            <div class="box-shadow"></div>
+        </div>
+    </div>
+
+    <!-- Message -->
+    <div class="message">
+        <div class="checkmark">✓</div>
+        <h1>Order Placed!</h1>
+        <p>Your item is on its way. We'll notify you when it ships.</p>
+    </div>
+
+    <!-- Back button -->
+    <a href="http://localhost/NCIII/ecommerce.php" class="btn-back">← Back to Shop</a>
+
+    <script>
+        // Generate ambient floating particles
+        const container = document.getElementById('particles');
+        const colors = ['#3B82F6', '#22C55E', '#F59E0B', '#F9FAFB'];
+        for (let i = 0; i < 22; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            const size = Math.random() * 6 + 3;
+            p.style.cssText = `
+                width: ${size}px;
+                height: ${size}px;
+                left: ${Math.random() * 100}%;
+                background: ${colors[Math.floor(Math.random() * colors.length)]};
+                animation-duration: ${Math.random() * 10 + 8}s;
+                animation-delay: ${Math.random() * 8}s;
+            `;
+            container.appendChild(p);
+        }
+    </script>
+</body>
+</html>
